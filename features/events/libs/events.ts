@@ -96,17 +96,21 @@ export const getEvents = async (query: EventQueryType) => {
         ? await eventService.getEventIdsByCurrentApprover({ role })
         : [];
 
+    // ec sees every event of its products, even before its approval stage;
+    // the "awaiting my approval" filter still narrows to its turn
     const approverFilter: Prisma.eventsWhereInput = !canApprove
       ? {}
       : awaiting === "yes"
         ? { current_status: "processing", id: { in: awaitingIds } }
-        : {
-          OR: [
-            { current_status: { not: "processing" } },
-            ...(employee_id ? [{ employee_id }] : []),
-            { id: { in: awaitingIds } },
-          ],
-        };
+        : role === "ec"
+          ? {}
+          : {
+              OR: [
+                { current_status: { not: "processing" } },
+                ...(employee_id ? [{ employee_id }] : []),
+                { id: { in: awaitingIds } },
+              ],
+            };
 
     const filter: Prisma.eventsWhereInput = {
       AND: [accessFilter, approverFilter],

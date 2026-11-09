@@ -78,7 +78,7 @@ export default async function EventsPage({
               data={[{ label: "Awaiting my approval", value: "yes" }]}
             />
           )}
-        {dashboardRole === "superadmin" && (
+        {["ec", "superadmin"].includes(dashboardRole ?? "") && (
           <Select
             className="w-full sm:w-fit"
             placeholder="Filter by archive"
@@ -127,7 +127,7 @@ const TableSection = async ({
     status: ["ec", "superadmin"].includes(dashboardRole ?? "")
       ? (status?.toString() as "approved")
       : "processing",
-    // only admin can view archived events
+    // only superadmin and ec can view archived events
     is_archived: is_archived?.toString() === "yes" ? "yes" : "no",
     awaiting: awaiting?.toString() === "yes" ? "yes" : undefined,
   });
