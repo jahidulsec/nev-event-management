@@ -57,7 +57,7 @@ const LOGOUT_ITEM: MenuItem = {
 
 const itemClass = "px-4 py-2.5 text-base cursor-pointer gap-3";
 
-const areaScopeRole = ["flm", "slm", "franchise_head"];
+const areaScopeRole = ["flm", "slm"];
 
 const allowArea = (role: string) => areaScopeRole.some((i) => i === role);
 

@@ -10,7 +10,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 const AREA_MAX_DEPTH = 4;
 
 // these roles are assigned by product, every other role is assigned by area
-const PRODUCT_ROLES = ["ec", "marketing"];
+const PRODUCT_ROLES = ["ec", "marketing", "franchise_head"];
 
 // these roles cover every area and product, so they have no area or product assigned
 const GLOBAL_ROLES = ["director_sales"];

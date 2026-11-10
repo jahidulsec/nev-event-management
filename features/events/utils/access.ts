@@ -38,8 +38,8 @@ export const getEventAccessFilter = ({
     return { event_type: { approver: { some: { user_type: role } } } };
   }
 
-  // ec, marketing can access events of their assigned products
-  if (role === "ec" || role === "marketing") {
+  // ec, marketing, franchise head can access events of their assigned products
+  if (role === "ec" || role === "marketing" || role === "franchise_head") {
     return employee_id
       ? { product: { user_product: { some: { employee_id } } } }
       : { id: { in: [] } };
